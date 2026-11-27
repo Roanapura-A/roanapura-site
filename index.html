@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roanapura | Agent IA de réception pour salons de coiffure</title>
+<meta name="description" content="Vos clients prennent, modifient et annulent leurs rendez-vous par téléphone ou par SMS, 24h/24. Vous restez concentré sur ceux qui sont en fauteuil.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0f; --bg2:#14141b; --text:#f2f2f5; --muted:#a3a3b2;
+    --light:#f7f7fa; --ink:#15151c; --ink-muted:#5b5b6b; --line:#e4e4ec;
+    --blue:#2f8fdc; --violet:#7d5bd6; --pink:#c43ca8;
+    --grad:linear-gradient(110deg,var(--blue),var(--violet) 55%,var(--pink));
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--light);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  .btn{display:inline-block;background:var(--grad);color:#fff;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:8px;transition:opacity .2s,transform .2s}
+  .btn:hover{opacity:.92;transform:translateY(-1px)}
+  .btn.small{padding:9px 16px;font-size:.9rem}
+
+  header{background:var(--bg);color:var(--text);position:relative;overflow:hidden}
+  header::before{content:"";position:absolute;inset:auto -20% -60% 30%;height:520px;background:radial-gradient(closest-side,rgba(125,91,214,.35),transparent);pointer-events:none}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;position:relative}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:600;font-size:1.15rem}
+  .brand img{height:32px;width:auto}
+  .hero{padding:56px 0 84px;position:relative}
+  .hero h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.12;max-width:780px;font-weight:800;letter-spacing:-.02em}
+  .hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{margin:22px 0 34px;font-size:1.12rem;max-width:600px;color:var(--muted)}
+
+  section{padding:68px 0}
+  h2{font-size:clamp(1.5rem,4vw,2.1rem);margin-bottom:14px;line-height:1.2;letter-spacing:-.01em}
+  .lead{color:var(--ink-muted);max-width:640px;margin-bottom:34px}
+
+  .pain ul{list-style:none;display:grid;gap:14px;max-width:700px}
+  .pain li{background:#fff;border:1px solid var(--line);border-left:3px solid var(--violet);border-radius:8px;padding:16px 18px}
+
+  .alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .card{background:var(--light);border:1px solid var(--line);border-radius:12px;padding:24px}
+  .card h3{font-size:1.05rem;margin-bottom:6px}
+  .card p{color:var(--ink-muted);font-size:.96rem}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--grad);color:#fff;font-weight:700;margin-bottom:12px}
+  .steps .card{background:#fff}
+
+  .faq{display:grid;gap:12px;max-width:760px}
+  details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 20px}
+  summary{cursor:pointer;font-weight:600;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--violet);font-size:1.3rem;line-height:1}
+  details[open] summary::after{content:"\2212"}
+  details p{color:var(--ink-muted);padding:0 0 18px}
+
+  .about{display:grid;grid-template-columns:160px 1fr;gap:32px;align-items:center;max-width:780px}
+  .about img{width:160px;height:160px;border-radius:50%;object-fit:cover;padding:3px;background:var(--grad)}
+  .about p{color:var(--ink-muted)}
+  .about h3{font-size:1.15rem;margin-bottom:6px}
+
+  .contact{background:var(--bg);color:var(--text);text-align:center}
+  .contact .lead{color:var(--muted);margin:0 auto 30px}
+  .contact-links{margin-top:24px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;color:var(--muted)}
+  .contact-links a{color:var(--text);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
+
+  footer{background:var(--bg);color:var(--muted);border-top:1px solid #23232d;padding:24px 0;font-size:.85rem}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+  @media (max-width:600px){
+    .about{grid-template-columns:1fr;text-align:center}
+    .about img{margin:0 auto}
+    section{padding:54px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="nav">
+      <a href="#" class="brand"><img src="logo.png" alt="">Roanapura</a>
+      <a href="https://cal.com/antoine-mazoin-yhuw72/rdv-30-min-lp" class="btn small" target="_blank" rel="noopener">Prendre rendez-vous</a>
+    </div>
+    <div class="hero">
+      <h1>Votre salon répond au téléphone, <span>même quand vous avez les mains dans les cheveux.</span></h1>
+      <p>Vos clients prennent, modifient et annulent leurs rendez-vous par téléphone ou par SMS, 24h/24. Vous restez concentré sur ceux qui sont en fauteuil.</p>
+      <a href="https://cal.com/antoine-mazoin-yhuw72/rdv-30-min-lp" class="btn" target="_blank" rel="noopener">Prendre rendez-vous</a>
+    </div>
+  </div>
+</header>
+
+<section class="pain">
+  <div class="wrap">
+    <h2>Vous reconnaissez votre quotidien ?</h2>
+    <ul>
+      <li>Le téléphone sonne en pleine coupe ou en pleine couleur, et vous devez choisir entre décrocher et rester avec votre client.</li>
+      <li>Les appels manqués le soir et le dimanche partent chez le salon d'à côté.</li>
+      <li>Les rendez-vous non honorés vous font perdre du chiffre sans prévenir.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Ce que votre agent fait pour vous</h2>
+    <p class="lead">Il connaît vos prestations, vos horaires et votre agenda. Il parle à vos clients comme quelqu'un de votre équipe.</p>
+    <div class="grid">
+      <div class="card"><h3>Vos rendez-vous 24h/24</h3><p>Par téléphone ou par SMS, de jour comme de nuit, directement dans votre agenda.</p></div>
+      <div class="card"><h3>Vos modifications et annulations</h3><p>Vos clients changent ou annulent sans vous déranger.</p></div>
+      <div class="card"><h3>Moins d'absences</h3><p>Chaque client reçoit un SMS de rappel avant son rendez-vous.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <h2>Comment ça se passe</h2>
+    <p class="lead">Vous n'avez rien à installer.</p>
+    <div class="grid">
+      <div class="card"><div class="num">1</div><h3>Un échange de 30 minutes</h3><p>Vous présentez votre salon, vos prestations et votre façon de travailler.</p></div>
+      <div class="card"><div class="num">2</div><h3>Votre agent est configuré</h3><p>Il est adapté à vos services, vos horaires et votre façon de parler à vos clients.</p></div>
+      <div class="card"><div class="num">3</div><h3>Il est en ligne</h3><p>Vous gardez un interlocuteur direct.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Vos questions</h2>
+    <div class="faq">
+      <details><summary>Mes clients vont détester parler à un robot.</summary><p>Venez tester en direct pour vous faire un avis.</p></details>
+      <details><summary>Et s'il se trompe ?</summary><p>Votre agent ne propose que les créneaux libres de votre agenda et les prestations de votre salon. Chaque rendez-vous apparaît chez vous en temps réel.</p></details>
+      <details><summary>J'ai déjà Planity.</summary><p>Planity sert à ceux qui réservent en ligne. Votre agent s'occupe de ceux qui appellent ou écrivent par SMS, et ils sont nombreux.</p></details>
+      <details><summary>Je ne suis pas à l'aise avec la tech.</summary><p>Vous n'avez rien à installer ni à configurer. Vous continuez à travailler comme d'habitude.</p></details>
+      <details><summary>Et si ça plante ?</summary><p>Vous avez un interlocuteur direct, qui connaît votre installation.</p></details>
+      <details><summary>Mes clients âgés ne vont pas s'y retrouver.</summary><p>Ils appellent votre salon comme d'habitude et parlent normalement. Il n'y a ni application ni menu à taper.</p></details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Votre interlocuteur</h2>
+    <div class="about" style="margin-top:24px">
+      <img src="antoine.jpg" alt="Antoine Mazoin">
+      <div>
+        <h3>Antoine Mazoin</h3>
+        <p>Je conçois des agents IA pour les petites entreprises, depuis la Charente. J'ai construit celui-ci après avoir échangé avec des gérants de salon sur ce qui leur fait perdre du temps et de l'argent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap">
+    <h2>Parlons de votre salon</h2>
+    <p class="lead">Une question ou un rendez-vous ? Réservez un créneau, je vous réponds rapidement.</p>
+    <a href="https://cal.com/antoine-mazoin-yhuw72/rdv-30-min-lp" class="btn" target="_blank" rel="noopener">Prendre rendez-vous</a>
+    <div class="contact-links">
+      <a href="tel:+33676317731">06 76 31 77 31</a>
+      <a href="mailto:a.mazoin@roanapura.fr">a.mazoin@roanapura.fr</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Roanapura, micro-entreprise. Charente, France.</span>
+    <span>a.mazoin@roanapura.fr</span>
+  </div>
+</footer>
+
+</body>
+</html>
